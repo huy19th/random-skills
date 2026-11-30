@@ -12,6 +12,8 @@ A collection of [Claude skills](https://docs.claude.com/en/docs/claude-code/skil
 | [srs-manager](vi/srs-manager/SKILL.md) | VI | Same as above, in Vietnamese |
 | [progressive-disclosure-doc](en/progressive-disclosure-doc/SKILL.md) | EN | Summarize knowledge from web pages, PDFs and videos into self-contained HTML notes, in English: TL;DR and key points first, details on click, keyword tooltips, every point linked to a verbatim quote in a saved copy of the source. [Demo](demo/progressive-disclosure-doc/) |
 | [progressive-disclosure-doc](vi/progressive-disclosure-doc/SKILL.md) | VI | Same as above, writing the notes in Vietnamese |
+| [lyric-adapt](en/lyric-adapt/SKILL.md) | EN | Write singable English lyrics for a foreign song on its original melody: stressed syllables on strong beats, meaning kept, note-by-note comparison table, MusicXML parser and checker script |
+| [lyric-adapt](vi/lyric-adapt/SKILL.md) | VI | Write singable Vietnamese lyrics for a foreign song: word tones matched to note pitch (huyền/nặng/hỏi on low notes, ngang/sắc/ngã on high notes), same output and scripts |
 
 ## Installation
 

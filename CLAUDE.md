@@ -148,3 +148,42 @@ node <lang>/progressive-disclosure-doc/scripts/build.mjs <knowledge-dir>
 
 * On conflict, priority is: convention.md → templates.
 * Feedback follows the same rules as code2srs: writing style → `convention.md` (with the user's wrong/right pair verbatim in the ❌ Wrong / ✅ Right table; vi version: ❌ Sai / ✅ Đúng), file shape → `templates/`, look and interaction → `assets/`, one specific note → only that note.
+
+## Skill: lyric-adapt
+
+Folders: `en/lyric-adapt/` and `vi/lyric-adapt/`. Paths in this section are relative to the skill folder. No demo.
+
+* The skill writes singable lyrics for a song in another language, on the original melody. The `en/` version writes **English** lyrics; the `vi/` version writes **Vietnamese** lyrics.
+* Output goes to `lyrics/<song-name>/` in the *user's working directory*, not this repo: `notes.md` (working note table) and `song.md` (lyrics, comparison tables, change notes).
+
+### Exception to "structurally identical"
+
+The two versions have the same file list and section order, but **convention.md section 1 differs on purpose**: `vi/` matches word tones to note pitch (Dấu thanh và giai điệu); `en/` matches stress to beats and note length (Stress and melody). Vietnamese-only details (tone groups, hỏi/ngã, open vowels ơ) have no English counterpart. Other sections and rules must stay in sync.
+
+### Commands
+
+Node scripts, no dependencies, no build:
+
+```bash
+node <lang>/lyric-adapt/scripts/parse-musicxml.mjs <score.musicxml|.mxl> [--part <n>] [--out notes.md]
+node <lang>/lyric-adapt/scripts/check-lyrics.mjs <notes.md> [--lang en|vi] [--table]
+```
+
+* The two versions of each script differ only in the UI-strings block at the top (`MSG`, and `DEFAULT_LANG` in check-lyrics.mjs) and in comments. The logic must stay identical: check-lyrics.mjs contains both the tone check (`--lang vi`) and the stress check (`--lang en`).
+* `parse-musicxml.mjs` reads `.musicxml`/`.xml`, or `.mxl` (unzipped with `node:zlib`). It splits phrases at rests, one table per phrase and per lyric verse number, melody ids `P1`, `P2`...
+* `check-lyrics.mjs` only warns (exit 0); the criteria are guidelines. Exit 1 only on invalid input (missing file, bad note or length).
+* Note table format: `templates/notes.md`. The table is parsed by column position, not header text, so en/vi headers both work.
+* To test a change, build a small MusicXML file in the scratchpad, parse it, fill the Lyric column, and run the check in both `--lang` modes.
+
+### How the skill's files relate
+
+| File | Role |
+|---|---|
+| `SKILL.md` | **Process**: inputs, the 8 steps, handling feedback |
+| `convention.md` | **How to write**: tones / stress, choosing words, syllable count, rhyme and repetition, fallback ladder, point of view |
+| `templates/notes.md` | **Shape** of the working note table the scripts read |
+| `templates/song.md` | **Shape** of the output file |
+
+* On conflict, priority is: convention.md → templates.
+* The user settled the rules in convention.md (fallback ladder, tone rules...) in Vietnamese: keep the `vi/` wording verbatim; the `en/` version is its translation.
+* Feedback follows the same rules as code2srs: writing style → `convention.md` (with the user's wrong/right pair verbatim in the ❌ Wrong / ✅ Right table; vi version: ❌ Sai / ✅ Đúng), file shape → `templates/`, one specific song → only that song.
