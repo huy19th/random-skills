@@ -14,6 +14,7 @@ Each piece of knowledge has up to 4 levels, more detailed the deeper it goes:
 * A reader who only reads L0 + L1 must grasp the whole topic at the overview level.
 * L2 only answers "why", "example", "consequence", "exception". Do not repeat L1 in a longer sentence.
 * An L1 with nothing more to explain → write a plain `<li>`, not wrapped in `<details>`.
+* A comparison table (section 8) counts as L1: shown in both modes.
 
 ## 2. Style
 
@@ -33,7 +34,7 @@ Each piece of knowledge has up to 4 levels, more detailed the deeper it goes:
 ## 3. Point groups and order
 
 * Each `<section>` is a point group with an `<h2>`. Aim for 3–7 groups; 2–8 L1 bullets per group.
-* Group order: foundational concepts → mechanisms → usage / configuration → caveats, common mistakes.
+* Group order: foundational concepts → mechanisms → comparison of options → usage / configuration → caveats, common mistakes.
 * Bullet order within a group: most important point first.
 
 ## 4. Keywords and terms
@@ -79,3 +80,32 @@ Each piece of knowledge has up to 4 levels, more detailed the deeper it goes:
 | Source file | kebab-case, short, recognizable | `rfc9111.html`, `mdn-http-caching.html`, `youtube-dQw4w9WgXcQ.html` |
 | Term id | `term-` + kebab-case of the term, ASCII only | `term-freshness-lifetime` |
 | Quote id | `q-` + number | `q-12` |
+
+## 8. Comparison tables
+
+* When to make one: the sources present 2 or more options for the same problem, comparable on at least 3 shared criteria. E.g. SSE, short polling, long polling, Socket.IO for real-time updates.
+* 2 options that differ on only 1–2 criteria → write a bullet, not a table.
+* Layout:
+  * Options as columns (2–5), criteria as rows (3–8).
+  * More than 5 options → split into several tables by category, or keep only the options the topic needs.
+  * The first header cell is empty. The other header cells name the options. The first cell of each row (`<th>`) names the criterion.
+* Criteria:
+  * Choose what a reader uses to pick an option: direction, latency, server load, browser support, complexity, scaling…
+  * Use criteria rows, not "Pros" / "Cons" rows: the pros of different options are not comparable side by side.
+  * Optional last row "Best for": when to choose each option.
+* Cells:
+  * A short value, at most about 8 words, not a sentence.
+  * Concrete values (numbers, "Server → client only") instead of "Good", "Bad", "✓".
+  * The same unit and scale across a row.
+  * Each cell has a source link or the Inference label (section 5). Exceptions: `—` = not applicable; `?` = no source says. A `?` the reader would care about → Open questions.
+  * No L2 inside a cell. Explanations go in the bullets of the group.
+* Placement:
+  * The table goes right after the `<h2>` of its group, before the bullets.
+  * The bullets after the table give what the table does not show: when to choose which option, the main trade-offs.
+  * Options already explained in their own groups → put the table in a separate group after those groups, before usage / configuration.
+  * Keywords in header cells follow section 4.
+
+| ❌ Wrong | ✅ Right |
+|---|---|
+| Row `Pros` with cells `Simple`, `Real-time`, `Flexible`, `Powerful` | Row `Direction` with cells `Server → client`, `Client asks`, `Client asks`, `Both ways` |
+| Cell `Bad` in the `Server load` row of short polling | Cell `1 request every N seconds, even with no new data` |

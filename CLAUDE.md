@@ -137,7 +137,7 @@ node <lang>/progressive-disclosure-doc/scripts/build.mjs <knowledge-dir>
 
 * `make-source.mjs` saves a source into `knowledge/sources/` using `assets/source.html`.
 * `mark-quotes.mjs` wraps verbatim quotes in `<mark id="q-N">`. It only ignores whitespace differences; a quote not found is an error, by design (anti-hallucination).
-* `build.mjs` turns every `<dir>/content.html` into a self-contained `<dir>/index.html` (inlines `assets/`), generates `knowledge/index.html`, and exits 1 on: missing source file or `#q-…` anchor, source not listed in the Sources section, undefined term, L1 bullet or term without a source or Inference label, duplicate id.
+* `build.mjs` turns every `<dir>/content.html` into a self-contained `<dir>/index.html` (inlines `assets/`), generates `knowledge/index.html`, and exits 1 on: missing source file or `#q-…` anchor, source not listed in the Sources section, undefined term, L1 bullet or term without a source or Inference label, comparison table cell without a source or Inference label (except `—` / `?`), comparison table row with a different number of cells than the header row, duplicate id.
 * Term definitions and quote text are copied into `data-*` attributes at build time, because pages opened via `file://` cannot fetch other files.
 * To test a change, build a small sample `knowledge/` folder in the scratchpad. After changing the `en/` scripts or assets, also rebuild the demo: `node en/progressive-disclosure-doc/scripts/build.mjs demo/progressive-disclosure-doc/knowledge`.
 

@@ -14,6 +14,7 @@ Mỗi ý kiến thức có tối đa 4 tầng, càng sâu càng chi tiết:
 * Người đọc chỉ đọc L0 + L1 phải nắm được toàn bộ chủ đề ở mức tổng quan.
 * L2 chỉ để trả lời "tại sao", "ví dụ", "hệ quả", "ngoại lệ". Không lặp lại L1 bằng câu dài hơn.
 * L1 không có gì để giải thích thêm → viết `<li>` thường, không bọc `<details>`.
+* Bảng so sánh (mục 8) được tính là L1: hiện ở cả hai chế độ.
 
 ## 2. Văn phong
 
@@ -33,7 +34,7 @@ Mỗi ý kiến thức có tối đa 4 tầng, càng sâu càng chi tiết:
 ## 3. Nhóm ý và thứ tự
 
 * Mỗi `<section>` là một nhóm ý, có `<h2>`. Nên có 3–7 nhóm; mỗi nhóm 2–8 bullet L1.
-* Thứ tự nhóm: khái niệm nền tảng → cơ chế → cách dùng / cấu hình → lưu ý, lỗi thường gặp.
+* Thứ tự nhóm: khái niệm nền tảng → cơ chế → so sánh các lựa chọn → cách dùng / cấu hình → lưu ý, lỗi thường gặp.
 * Thứ tự bullet trong nhóm: ý quan trọng nhất lên đầu.
 
 ## 4. Keyword và thuật ngữ
@@ -79,3 +80,32 @@ Mỗi ý kiến thức có tối đa 4 tầng, càng sâu càng chi tiết:
 | File nguồn | kebab-case, ngắn, nhận ra được nguồn | `rfc9111.html`, `mdn-http-caching.html`, `youtube-dQw4w9WgXcQ.html` |
 | id thuật ngữ | `term-` + kebab-case của thuật ngữ, không dấu | `term-freshness-lifetime` |
 | id đoạn trích | `q-` + số | `q-12` |
+
+## 8. Bảng so sánh
+
+* Khi nào lập bảng: nguồn đưa ra từ 2 lựa chọn trở lên cho cùng một vấn đề, so sánh được theo ít nhất 3 tiêu chí chung. Ví dụ SSE, short polling, long polling, Socket.IO cho cập nhật real-time.
+* 2 lựa chọn chỉ khác nhau ở 1–2 tiêu chí → viết bullet, không lập bảng.
+* Bố cục:
+  * Mỗi lựa chọn là một cột (2–5 cột), mỗi tiêu chí là một hàng (3–8 hàng).
+  * Hơn 5 lựa chọn → tách thành nhiều bảng theo nhóm, hoặc chỉ giữ các lựa chọn chủ đề cần.
+  * Ô tiêu đề đầu tiên để trống. Các ô tiêu đề còn lại là tên lựa chọn. Ô đầu của mỗi hàng (`<th>`) là tên tiêu chí.
+* Tiêu chí:
+  * Chọn những gì người đọc dùng để quyết định chọn lựa chọn nào: chiều truyền, độ trễ, tải server, hỗ trợ trình duyệt, độ phức tạp, khả năng scale…
+  * Dùng hàng tiêu chí, không dùng hàng "Ưu điểm" / "Nhược điểm": ưu điểm của các lựa chọn khác nhau không so được theo hàng.
+  * Có thể thêm hàng cuối "Phù hợp khi": khi nào nên chọn từng lựa chọn.
+* Ô:
+  * Một giá trị ngắn, tối đa khoảng 8 từ, không viết thành câu.
+  * Giá trị cụ thể (con số, "Chỉ server → client") thay cho "Tốt", "Kém", "✓".
+  * Cùng đơn vị và thang đo trong một hàng.
+  * Mỗi ô có link nguồn hoặc nhãn Suy luận (mục 5). Ngoại lệ: `—` = không áp dụng; `?` = chưa nguồn nào nói. Ô `?` mà người đọc quan tâm → ghi vào Câu hỏi mở.
+  * Không có L2 trong ô. Phần giải thích viết ở các bullet của nhóm.
+* Vị trí:
+  * Bảng đặt ngay sau `<h2>` của nhóm, trước các bullet.
+  * Các bullet sau bảng nêu điều bảng không thể hiện được: khi nào chọn lựa chọn nào, các đánh đổi chính.
+  * Các lựa chọn đã được giải thích ở nhóm riêng → đặt bảng trong một nhóm riêng sau các nhóm đó, trước cách dùng / cấu hình.
+  * Keyword trong ô tiêu đề theo mục 4.
+
+| ❌ Sai | ✅ Đúng |
+|---|---|
+| Hàng `Ưu điểm` với các ô `Đơn giản`, `Real-time`, `Linh hoạt`, `Mạnh mẽ` | Hàng `Chiều truyền` với các ô `Server → client`, `Client hỏi`, `Client hỏi`, `Hai chiều` |
+| Ô `Kém` ở hàng `Tải server` của short polling | Ô `1 request mỗi N giây, kể cả khi không có dữ liệu mới` |

@@ -145,6 +145,20 @@ function buildPage(dir) {
   for (const m of body.matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)) {
     if (!hasSource(m[2])) err(contentFile, `thuật ngữ thiếu nguồn: "${text(m[1])}"`);
   }
+  // Bảng so sánh: mỗi ô dữ liệu phải có nguồn hoặc đánh dấu [Suy luận], hoặc là "—" (không áp dụng) / "?" (chưa nguồn nào nói).
+  // Mỗi hàng phải có số ô bằng hàng tiêu đề.
+  for (const t of body.matchAll(/<table\b[^>]*class="[^"]*\bcompare\b[^>]*>([\s\S]*?)<\/table>/g)) {
+    const rows = [...t[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(r => r[1]);
+    const width = rows.length ? (rows[0].match(/<t[hd]\b/g) || []).length : 0;
+    for (const r of rows) {
+      const cells = [...r.matchAll(/<(t[hd])\b[^>]*>([\s\S]*?)<\/\1>/g)];
+      const label = cells.length ? text(cells[0][2]) : '';
+      if (cells.length !== width) err(contentFile, `hàng so sánh "${label}" có ${cells.length} ô, hàng tiêu đề có ${width}`);
+      for (const c of cells) {
+        if (c[1] === 'td' && !hasSource(c[2]) && !['—', '?'].includes(text(c[2]))) err(contentFile, `ô so sánh thiếu nguồn: "${label}" → "${text(c[2]).slice(0, 40)}"`);
+      }
+    }
+  }
 
   const dates = [meta.created && `Tạo ${meta.created}`, meta.updated && `Cập nhật ${meta.updated}`, sources.size && `${sources.size} nguồn`].filter(Boolean).join(' · ');
   const header = `<span class="meta">${dates}</span>

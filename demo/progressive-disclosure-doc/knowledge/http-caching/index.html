@@ -119,6 +119,15 @@ a.src {
   padding: 1px 6px; border-radius: 4px; white-space: nowrap; margin-left: 4px;
 }
 
+/* Comparison table */
+table.compare {
+  display: block; overflow-x: auto; max-width: 100%;
+  border-collapse: collapse; margin: 1em 0; font-size: .92rem;
+}
+table.compare th, table.compare td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+table.compare thead th { background: var(--soft); }
+table.compare tbody th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+
 /* Open questions */
 .open-questions li { margin: .3em 0; }
 
@@ -240,9 +249,20 @@ a.src {
 
 <section>
 <h2>Key Cache-Control directives</h2>
+<table class="compare">
+  <thead>
+    <tr><th></th><th><code>no-store</code></th><th><code>no-cache</code></th><th><code>private</code></th><th><code>must-revalidate</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><th><a class="term shared" href="../glossary/index.html#term-private-cache" data-term="private cache" data-short="A cache serving a single user, e.g. the browser cache.">Private cache</a> may store</th><td>No <a class="src" href="../sources/rfc9111.html#q-11" data-title="RFC 9111: HTTP Caching" data-quote="a cache MUST NOT store any part of either the immediate request or the response and MUST NOT use the response to satisfy any other request.">[1]</a></td><td>Yes <span class="inference">Inference</span></td><td>Yes <a class="src" href="../sources/rfc9111.html#q-17" data-title="RFC 9111: HTTP Caching" data-quote="The unqualified private response directive indicates that a shared cache MUST NOT store the response (i.e., the response is intended for a single user).">[1]</a></td><td>Yes <span class="inference">Inference</span></td></tr>
+    <tr><th><a class="term shared" href="../glossary/index.html#term-shared-cache" data-term="shared cache" data-short="A cache that stores responses for reuse by many users, e.g. a CDN or proxy.">Shared cache</a> may store</th><td>No <a class="src" href="../sources/rfc9111.html#q-11" data-title="RFC 9111: HTTP Caching" data-quote="a cache MUST NOT store any part of either the immediate request or the response and MUST NOT use the response to satisfy any other request.">[1]</a></td><td>Yes <span class="inference">Inference</span></td><td>No <a class="src" href="../sources/rfc9111.html#q-17" data-title="RFC 9111: HTTP Caching" data-quote="The unqualified private response directive indicates that a shared cache MUST NOT store the response (i.e., the response is intended for a single user).">[1]</a></td><td>Yes <span class="inference">Inference</span></td></tr>
+    <tr><th>Validation before reuse</th><td>—</td><td>Every time <a class="src" href="../sources/rfc9111.html#q-10" data-title="RFC 9111: HTTP Caching" data-quote="indicates that the response MUST NOT be used to satisfy any other request without forwarding it for validation and receiving a successful response">[1]</a></td><td>Only when stale <span class="inference">Inference</span></td><td>Only when stale <a class="src" href="../sources/rfc9111.html#q-13" data-title="RFC 9111: HTTP Caching" data-quote="if a cache is disconnected, the cache MUST generate an error response rather than reuse the stale response.">[1]</a></td></tr>
+    <tr><th>Stale, origin unreachable</th><td>—</td><td>?</td><td>Stale response may be served <span class="inference">Inference</span></td><td>Error <code>504</code> <a class="src" href="../sources/rfc9111.html#q-13" data-title="RFC 9111: HTTP Caching" data-quote="if a cache is disconnected, the cache MUST generate an error response rather than reuse the stale response.">[1]</a></td></tr>
+  </tbody>
+</table>
 <ul class="points">
   <li><code>max-age=N</code>: the response becomes stale after N seconds <a class="src" href="../sources/rfc9111.html#q-15" data-title="RFC 9111: HTTP Caching" data-quote="the response is to be considered stale after its age is greater than the specified number of seconds.">[1]</a></li>
-  <li><code>s-maxage=N</code>: like <code>max-age</code> but only for a <a class="term shared" href="../glossary/index.html#term-shared-cache" data-term="shared cache" data-short="A cache that stores responses for reuse by many users, e.g. a CDN or proxy.">shared cache</a>, and it overrides both <code>max-age</code> and <code>Expires</code> <a class="src" href="../sources/rfc9111.html#q-16" data-title="RFC 9111: HTTP Caching" data-quote="for a shared cache, the maximum age specified by this directive overrides the maximum age specified by either the max-age directive or the Expires header field.">[1]</a></li>
+  <li><code>s-maxage=N</code>: like <code>max-age</code> but only for a shared cache, and it overrides both <code>max-age</code> and <code>Expires</code> <a class="src" href="../sources/rfc9111.html#q-16" data-title="RFC 9111: HTTP Caching" data-quote="for a shared cache, the maximum age specified by this directive overrides the maximum age specified by either the max-age directive or the Expires header field.">[1]</a></li>
   <li><details><summary><code>no-cache</code> does <strong>not</strong> mean "do not cache": the response is still stored, but must be validated before every use <a class="src" href="../sources/rfc9111.html#q-10" data-title="RFC 9111: HTTP Caching" data-quote="indicates that the response MUST NOT be used to satisfy any other request without forwarding it for validation and receiving a successful response">[1]</a></summary>
     <div class="detail">
       <p>Often confused with <code>no-store</code>. To store nothing at all, use <code>no-store</code>.</p>
@@ -274,6 +294,7 @@ a.src {
 <h2>Open questions</h2>
 <ul>
   <li>RFC 9111 does not define a specific heuristic algorithm. What ratio do popular browsers actually use? Needs another source.</li>
+  <li>With <code>no-cache</code>, what must a cache return when the origin is unreachable: an error, or the stored response? The current source does not say.</li>
   <li>The <code>immutable</code> and <code>stale-while-revalidate</code> directives are not covered by the current source.</li>
 </ul>
 </section>

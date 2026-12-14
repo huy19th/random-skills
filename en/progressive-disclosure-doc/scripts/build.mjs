@@ -145,6 +145,20 @@ function buildPage(dir) {
   for (const m of body.matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)) {
     if (!hasSource(m[2])) err(contentFile, `term without a source: "${text(m[1])}"`);
   }
+  // Comparison tables: every data cell needs a source or the [Inference] label, or is "—" (not applicable) / "?" (no source says).
+  // Every row must have as many cells as the header row.
+  for (const t of body.matchAll(/<table\b[^>]*class="[^"]*\bcompare\b[^>]*>([\s\S]*?)<\/table>/g)) {
+    const rows = [...t[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(r => r[1]);
+    const width = rows.length ? (rows[0].match(/<t[hd]\b/g) || []).length : 0;
+    for (const r of rows) {
+      const cells = [...r.matchAll(/<(t[hd])\b[^>]*>([\s\S]*?)<\/\1>/g)];
+      const label = cells.length ? text(cells[0][2]) : '';
+      if (cells.length !== width) err(contentFile, `comparison row "${label}" has ${cells.length} cells, the header row has ${width}`);
+      for (const c of cells) {
+        if (c[1] === 'td' && !hasSource(c[2]) && !['—', '?'].includes(text(c[2]))) err(contentFile, `comparison cell without a source: "${label}" → "${text(c[2]).slice(0, 40)}"`);
+      }
+    }
+  }
 
   const dates = [meta.created && `Created ${meta.created}`, meta.updated && `Updated ${meta.updated}`, sources.size && `${sources.size} source${sources.size > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
   const header = `<span class="meta">${dates}</span>

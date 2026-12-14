@@ -70,9 +70,20 @@
 
 <section>
 <h2>Key Cache-Control directives</h2>
+<table class="compare">
+  <thead>
+    <tr><th></th><th><code>no-store</code></th><th><code>no-cache</code></th><th><code>private</code></th><th><code>must-revalidate</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><th><a class="term" href="../glossary/index.html#term-private-cache">Private cache</a> may store</th><td>No <a class="src" href="../sources/rfc9111.html#q-11"></a></td><td>Yes <span class="inference">Inference</span></td><td>Yes <a class="src" href="../sources/rfc9111.html#q-17"></a></td><td>Yes <span class="inference">Inference</span></td></tr>
+    <tr><th><a class="term" href="../glossary/index.html#term-shared-cache">Shared cache</a> may store</th><td>No <a class="src" href="../sources/rfc9111.html#q-11"></a></td><td>Yes <span class="inference">Inference</span></td><td>No <a class="src" href="../sources/rfc9111.html#q-17"></a></td><td>Yes <span class="inference">Inference</span></td></tr>
+    <tr><th>Validation before reuse</th><td>—</td><td>Every time <a class="src" href="../sources/rfc9111.html#q-10"></a></td><td>Only when stale <span class="inference">Inference</span></td><td>Only when stale <a class="src" href="../sources/rfc9111.html#q-13"></a></td></tr>
+    <tr><th>Stale, origin unreachable</th><td>—</td><td>?</td><td>Stale response may be served <span class="inference">Inference</span></td><td>Error <code>504</code> <a class="src" href="../sources/rfc9111.html#q-13"></a></td></tr>
+  </tbody>
+</table>
 <ul class="points">
   <li><code>max-age=N</code>: the response becomes stale after N seconds <a class="src" href="../sources/rfc9111.html#q-15"></a></li>
-  <li><code>s-maxage=N</code>: like <code>max-age</code> but only for a <a class="term" href="../glossary/index.html#term-shared-cache">shared cache</a>, and it overrides both <code>max-age</code> and <code>Expires</code> <a class="src" href="../sources/rfc9111.html#q-16"></a></li>
+  <li><code>s-maxage=N</code>: like <code>max-age</code> but only for a shared cache, and it overrides both <code>max-age</code> and <code>Expires</code> <a class="src" href="../sources/rfc9111.html#q-16"></a></li>
   <li><details><summary><code>no-cache</code> does <strong>not</strong> mean "do not cache": the response is still stored, but must be validated before every use <a class="src" href="../sources/rfc9111.html#q-10"></a></summary>
     <div class="detail">
       <p>Often confused with <code>no-store</code>. To store nothing at all, use <code>no-store</code>.</p>
@@ -104,6 +115,7 @@
 <h2>Open questions</h2>
 <ul>
   <li>RFC 9111 does not define a specific heuristic algorithm. What ratio do popular browsers actually use? Needs another source.</li>
+  <li>With <code>no-cache</code>, what must a cache return when the origin is unreachable: an error, or the stored response? The current source does not say.</li>
   <li>The <code>immutable</code> and <code>stale-while-revalidate</code> directives are not covered by the current source.</li>
 </ul>
 </section>

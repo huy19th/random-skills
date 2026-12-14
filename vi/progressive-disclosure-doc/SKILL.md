@@ -1,6 +1,6 @@
 ---
 name: progressive-disclosure-doc
-description: Tóm tắt kiến thức từ nguồn (trang web, PDF, video, file) thành tài liệu HTML đọc theo kiểu progressive disclosure — TL;DR và bullet ý chính hiện sẵn, click để xem chi tiết, hover keyword để xem định nghĩa, hover [n] để xem nguyên văn đoạn trích, click để mở bản lưu nguồn đúng đoạn đó. Dùng skill này khi user muốn "tóm tắt", "ghi chép", "note lại", "học" một bài viết, tài liệu, PDF, video, hoặc muốn thêm nguồn mới vào một chủ đề đã tóm tắt — kể cả khi user không nhắc tên skill.
+description: Tóm tắt kiến thức từ nguồn (trang web, PDF, video, file) thành tài liệu HTML đọc theo kiểu progressive disclosure — TL;DR và bullet ý chính hiện sẵn, click để xem chi tiết, hover keyword để xem định nghĩa, hover [n] để xem nguyên văn đoạn trích, click để mở bản lưu nguồn đúng đoạn đó, bảng so sánh khi nguồn có nhiều lựa chọn cho cùng một vấn đề. Dùng skill này khi user muốn "tóm tắt", "ghi chép", "note lại", "học", "so sánh các giải pháp trong" một bài viết, tài liệu, PDF, video, hoặc muốn thêm nguồn mới vào một chủ đề đã tóm tắt — kể cả khi user không nhắc tên skill.
 ---
 
 # progressive-disclosure-doc
@@ -80,11 +80,12 @@ node <skill>/scripts/make-source.mjs --out knowledge/sources/<tên-nguồn>.html
 * Đọc toàn bộ bản lưu.
 * Viết TL;DR (L0) trước. Viết không được → chưa hiểu nguồn, đọc lại.
 * Chia nhóm ý (`<section>`) và bullet L1 theo convention.md mục 3.
+* Nguồn đưa ra từ 2 lựa chọn trở lên cho cùng một vấn đề → lên kế hoạch bảng so sánh, các lựa chọn và tiêu chí, theo convention.md mục 8.
 * Ghi lại các thuật ngữ cần định nghĩa. Mở `knowledge/glossary/content.html` (nếu có) xem thuật ngữ nào đã có trong glossary chung.
 
 ### Bước 3 — Chọn và đánh dấu đoạn trích
 
-* Với mỗi L1, thuật ngữ, và ý L2 lấy từ nguồn: chọn đoạn nguyên văn chứng minh ý đó (convention.md mục 5).
+* Với mỗi L1, thuật ngữ, ô của bảng so sánh, và ý L2 lấy từ nguồn: chọn đoạn nguyên văn chứng minh ý đó (convention.md mục 5).
 * Ghi ra file `quotes.json`, id nối tiếp các id `q-…` đã có trong file nguồn:
 
   ```json
@@ -102,7 +103,7 @@ node <skill>/scripts/make-source.mjs --out knowledge/sources/<tên-nguồn>.html
 ### Bước 4 — Viết content.html
 
 * Copy [templates/content.html](templates/content.html) thành `knowledge/<chủ-đề>/content.html`.
-* Thay hết các `{{...}}`, xóa comment HTML, bỏ các mục không có nội dung (Câu hỏi mở, Thuật ngữ).
+* Thay hết các `{{...}}`, xóa comment HTML, bỏ các mục không có nội dung (nhóm so sánh, Câu hỏi mở, Thuật ngữ).
 * `data-created` và `data-updated`: ngày hôm nay.
 * Mục Nguồn: liệt kê mọi nguồn được link trong file.
 
@@ -124,6 +125,8 @@ node <skill>/scripts/build.mjs knowledge
   * nguồn được link nhưng chưa có trong mục Nguồn
   * keyword trỏ đến thuật ngữ chưa định nghĩa
   * bullet L1 hoặc thuật ngữ không có nguồn và không có nhãn Suy luận
+  * ô của bảng so sánh không có nguồn và không có nhãn Suy luận, trừ `—` hoặc `?`
+  * hàng của bảng so sánh có số ô khác hàng tiêu đề
   * id trùng
 * Sửa `content.html` rồi build lại đến khi exit 0.
 
@@ -146,6 +149,12 @@ Khi có nguồn mới về một chủ đề đã có:
    * Nguồn mới làm rõ hơn ý đã có: bổ sung vào L2.
    * Nguồn mới mâu thuẫn với ý đã có: giữ cả hai ý kèm nguồn, ghi vào Câu hỏi mở.
    * Nguồn mới trả lời một Câu hỏi mở: đưa câu trả lời vào đúng nhóm ý, xóa câu hỏi.
+   * Bảng so sánh:
+     * Nguồn mới nói về một lựa chọn khác → thêm một cột.
+     * Nguồn mới có giá trị cho ô `?` → điền vào.
+     * Nguồn mới xác nhận giá trị đã có → thêm link nguồn vào ô đó.
+     * Nguồn mới đưa giá trị khác → giữ cả hai giá trị kèm nguồn, ghi vào Câu hỏi mở.
+     * Từ 2 lựa chọn trở lên của chủ đề giờ so sánh được theo 3 tiêu chí mà chưa có bảng → lập bảng theo convention.md mục 8.
    * TL;DR: viết lại nếu nguồn mới làm thay đổi ý tổng quan.
    * Thêm nguồn vào cuối mục Nguồn (giữ nguyên số `[n]` của các nguồn cũ). Cập nhật `data-updated`.
 3. Build (Bước 6) và báo cáo (Bước 7), nói rõ những ý đã thêm hoặc sửa.

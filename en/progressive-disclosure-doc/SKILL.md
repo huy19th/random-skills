@@ -1,6 +1,6 @@
 ---
 name: progressive-disclosure-doc
-description: Summarize knowledge from sources (web pages, PDFs, videos, files) into HTML notes read in a progressive-disclosure style — TL;DR and key-point bullets shown up front, click to see details, hover a keyword to see its definition, hover [n] to see the verbatim quote, click to open the saved copy of the source at that exact passage. Use this skill when the user wants to "summarize", "take notes on", "note down", "study" an article, document, PDF or video, or wants to add a new source to a topic already summarized — even if the user does not name the skill.
+description: Summarize knowledge from sources (web pages, PDFs, videos, files) into HTML notes read in a progressive-disclosure style — TL;DR and key-point bullets shown up front, click to see details, hover a keyword to see its definition, hover [n] to see the verbatim quote, click to open the saved copy of the source at that exact passage, comparison tables when the sources present several options for the same problem. Use this skill when the user wants to "summarize", "take notes on", "note down", "study", "compare the options in" an article, document, PDF or video, or wants to add a new source to a topic already summarized — even if the user does not name the skill.
 ---
 
 # progressive-disclosure-doc
@@ -80,11 +80,12 @@ node <skill>/scripts/make-source.mjs --out knowledge/sources/<source-name>.html 
 * Read the whole saved copy.
 * Write the TL;DR (L0) first. If you cannot write it → you do not understand the source yet; read it again.
 * Split into point groups (`<section>`) and L1 bullets following convention.md section 3.
+* Sources present 2 or more options for the same problem → plan a comparison table, its options and criteria, following convention.md section 8.
 * Note the terms that need definitions. Open `knowledge/glossary/content.html` (if any) to see which terms are already in the shared glossary.
 
 ### Step 3 — Choose and mark quotes
 
-* For each L1, term, and L2 point taken from the source: choose the verbatim passage that proves it (convention.md section 5).
+* For each L1, term, comparison table cell, and L2 point taken from the source: choose the verbatim passage that proves it (convention.md section 5).
 * Write them to a `quotes.json` file, with ids continuing from the `q-…` ids already in the source file:
 
   ```json
@@ -102,7 +103,7 @@ node <skill>/scripts/make-source.mjs --out knowledge/sources/<source-name>.html 
 ### Step 4 — Write content.html
 
 * Copy [templates/content.html](templates/content.html) to `knowledge/<topic>/content.html`.
-* Replace every `{{...}}`, delete the HTML comments, drop the sections with no content (Open questions, Terms).
+* Replace every `{{...}}`, delete the HTML comments, drop the sections with no content (comparison group, Open questions, Terms).
 * `data-created` and `data-updated`: today's date.
 * Sources section: list every source linked in the file.
 
@@ -124,6 +125,8 @@ node <skill>/scripts/build.mjs knowledge
   * a source linked but not listed in the Sources section
   * a keyword pointing to an undefined term
   * an L1 bullet or term with no source and no Inference label
+  * a comparison table cell with no source and no Inference label, other than `—` or `?`
+  * a comparison table row whose number of cells differs from the header row
   * a duplicate id
 * Fix `content.html` and rebuild until it exits 0.
 
@@ -146,6 +149,12 @@ When there is a new source on an existing topic:
    * New source clarifies an existing point: add to its L2.
    * New source contradicts an existing point: keep both points with their sources, record it in Open questions.
    * New source answers an Open question: put the answer in the right point group, delete the question.
+   * Comparison table:
+     * New source covers another option → add a column.
+     * New source gives a value for an empty `?` cell → fill it in.
+     * New source confirms an existing value → add its source link to that cell.
+     * New source gives a different value → keep both values with their sources, record it in Open questions.
+     * 2 or more options of the topic can now be compared on 3 criteria and there is no table yet → create one following convention.md section 8.
    * TL;DR: rewrite it if the new source changes the overview.
    * Add the source to the end of the Sources section (keep the `[n]` numbers of existing sources). Update `data-updated`.
 3. Build (Step 6) and report (Step 7), stating clearly which points were added or changed.

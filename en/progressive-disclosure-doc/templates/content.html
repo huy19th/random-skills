@@ -38,6 +38,24 @@
 </ul>
 </section>
 
+<!-- Group with a comparison table (convention.md section 8). Drop it if the sources compare no options. -->
+<section>
+<h2>{{Comparison group name}}</h2>
+<table class="compare">
+  <thead>
+    <tr><th></th><th>{{Option 1}}</th><th>{{Option 2}}</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>{{Criterion}}</th><td>{{Value}} <a class="src" href="../sources/{{source}}.html#q-{{number}}"></a></td><td>{{Value}} <span class="inference">Inference</span></td></tr>
+    <!-- Cell with no value: — (not applicable) or ? (no source says). -->
+    <tr><th>{{Criterion}}</th><td>{{Value}} <a class="src" href="../sources/{{source}}.html#q-{{number}}"></a></td><td>?</td></tr>
+  </tbody>
+</table>
+<ul class="points">
+  <li>{{When to choose which option}} <a class="src" href="../sources/{{source}}.html#q-{{number}}"></a></li>
+</ul>
+</section>
+
 <!-- Drop this section if there are no open questions. -->
 <section class="open-questions">
 <h2>Open questions</h2>
